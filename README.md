@@ -1,32 +1,26 @@
 # University Database
 
-![Entity relationship diagram of the university database](er_diagram.png)
+![ER diagram](er_diagram.png)
 
-An Oracle SQL schema for the academic side of a university, written for a database course project. It models departments, courses, instructors, students, sections, enrollment and attendance, and it ships with sample data so every table can be queried as soon as the script has run.
+A database project for a university schema in Oracle SQL. It has ten tables covering departments, courses, instructors, students, sections, enrollment and attendance, and the script also inserts sample data so the tables can be queried straight away.
 
-The diagram above shows all ten tables with their primary keys (PK), foreign keys (FK) and unique columns (UQ). The `*` marks a NOT NULL column, and each relationship is drawn in crow's foot notation, with `1` on the one side and `N` on the many side.
+Tables:
 
-## Tables
+- Department: departments and their names.
+- Course: courses with their hours and the department they belong to.
+- Instructor: instructors with email and address.
+- Instructor_Phone: instructor phone numbers.
+- Student: students with birth date, level and address.
+- Student_Phone: student phone numbers.
+- Section: a section of a course, with its day, start time, end time, hall and instructor.
+- Teaches: which instructor teaches which course, and in what role.
+- ENROLLS_IN: which student is enrolled in which section, with the date and grade.
+- ATTENDS: attendance for a student in a section, with the session number, date and status.
 
-| Table | What it holds |
-| --- | --- |
-| `Department` | Academic departments, each with a unique name. |
-| `Course` | Courses with their credit hours and the department that owns them. |
-| `Instructor` | Teaching staff with email and address. |
-| `Instructor_Phone` | Instructor phone numbers, one row per number. |
-| `Student` | Students with birth date, level and address. |
-| `Student_Phone` | Student phone numbers, one row per number. |
-| `Section` | A scheduled offering of a course: day, start and end time, hall, and the instructor who teaches it. |
-| `Teaches` | Which instructor is assigned to which course, and in what role. |
-| `ENROLLS_IN` | Which student is enrolled in which section, with the enrollment date and the grade. |
-| `ATTENDS` | Attendance for one student, one section and one session number, with the date and status. |
-
-## Running it
-
-You need Oracle Database 11g or later, and SQL*Plus, SQLcl or SQL Developer to run the script.
+To run it, open the script in SQL*Plus or SQL Developer and run it:
 
 ```
 @university_db.sql
 ```
 
-The script drops and recreates the ten tables, so run it in a schema where that is acceptable. It creates the tables with named constraints, adds an index for each foreign key, loads the sample data (three rows per table) and commits at the end. Running it again resets everything to the same state.
+It needs Oracle 11g or later.
