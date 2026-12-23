@@ -207,17 +207,3 @@ Run it in an empty schema, or on a fresh user. Because there are no `DROP TABLE`
 ## The ER diagram
 
 `er_diagram.png` in this repository shows the same ten tables as boxes, with their columns, the primary and foreign keys marked, and the relationships drawn between them. It is a picture of this schema, not something the script generates.
-
-## Known limitations
-
-- No `DROP TABLE` statements. The script only runs cleanly on an empty schema, and running it twice fails at the first `CREATE TABLE`.
-- No sequences or identity columns. Every id in the sample data is typed by hand, and an application using these tables would have to produce the next id itself.
-- `Start_Time` and `End_Time` are `VARCHAR2(5)` with no format check, so `9:00`, `10:00` and `abc` are all accepted. Any comparison between them is a text comparison, which only sorts correctly while every value is `HH:MI` with two-digit hours.
-- `Day` is a three-letter code with no link to a real date. A section is a weekly slot, not a dated event.
-- `ATTENDS` keys on `Session_No` rather than on the date, so there is no way to record two sessions of the same section on the same day without inventing session numbers.
-- `ATTENDS` does not reference `ENROLLS_IN`, so nothing in the database stops an attendance row for a student who never enrolled in that section.
-- Only primary keys and unique constraints are indexed. The foreign keys are not indexed, which on a real data volume makes the joins and the cascade deletes slower.
-- Deleting an instructor fails if the instructor still has a row in `Teaches`, because that foreign key has no `ON DELETE` rule, even though `Section.Instructor_ID` would be set to null.
-- Grades are stored as text from a fixed list, so they cannot be averaged or sorted numerically without converting them.
-- There are no views, no queries, no triggers and no stored procedures in the project. The file creates and fills the tables and stops there.
-- The sample data is small on purpose: three rows in most tables, and one attendance session per student.
